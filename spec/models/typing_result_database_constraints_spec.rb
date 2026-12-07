@@ -17,7 +17,7 @@ RSpec.describe "TypingResult database constraints", type: :model do
       updated_at: Time.current
     }
 
-    TypingResult.insert_all!([attributes.merge(overrides)])
+    TypingResult.insert_all!([ attributes.merge(overrides) ])
   end
 
   describe "required columns" do
@@ -31,11 +31,11 @@ RSpec.describe "TypingResult database constraints", type: :model do
 
   describe "numeric ranges" do
     {
-      wpm: [-0.1, 400.1],
-      cpm: [-0.1, 2000.1],
-      accuracy: [-0.1, 100.1],
-      miss_count: [-1, 100_001],
-      elapsed_time: [-1, 86_401]
+      wpm: [ -0.1, 400.1 ],
+      cpm: [ -0.1, 2000.1 ],
+      accuracy: [ -0.1, 100.1 ],
+      miss_count: [ -1, 100_001 ],
+      elapsed_time: [ -1, 86_401 ]
     }.each do |column, invalid_values|
       invalid_values.each do |value|
         it "rejects #{column}=#{value}" do
@@ -47,11 +47,11 @@ RSpec.describe "TypingResult database constraints", type: :model do
 
     it "accepts each range boundary" do
       {
-        wpm: [0, 400],
-        cpm: [0, 2000],
-        accuracy: [0, 100],
-        miss_count: [0, 100_000],
-        elapsed_time: [0, 86_400]
+        wpm: [ 0, 400 ],
+        cpm: [ 0, 2000 ],
+        accuracy: [ 0, 100 ],
+        miss_count: [ 0, 100_000 ],
+        elapsed_time: [ 0, 86_400 ]
       }.each do |column, values|
         values.each { |value| insert_result(column => value) }
       end
