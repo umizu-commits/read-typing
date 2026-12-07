@@ -31,6 +31,16 @@ RSpec.describe "Rack::Attack", type: :request do
         post "/articles", params: { url: "https://example.com" }
         expect(response.status).to eq(429)
       end
+
+      it "手入力記事の保存はURL取得の制限枠を消費しない" do
+        6.times do
+          post "/articles", params: { source_type: "text", body: "あ" * 50 }
+          expect(response.status).not_to eq(429)
+        end
+
+        post "/articles", params: { url: "https://example.com" }
+        expect(response.status).not_to eq(429)
+      end
     end
 
     context "ログインユーザーの場合" do
@@ -47,6 +57,16 @@ RSpec.describe "Rack::Attack", type: :request do
       it "11回目以降は429を返す" do
         10.times { post "/articles", params: { url: "https://example.com" } }
         post "/articles", params: { url: "https://example.com" }
+        expect(response.status).to eq(429)
+      end
+
+      it "手入力記事はログインユーザーの既存制限枠に含まれる" do
+        10.times do
+          post "/articles", params: { source_type: "text", body: "あ" * 50 }
+          expect(response.status).not_to eq(429)
+        end
+
+        post "/articles", params: { source_type: "text", body: "あ" * 50 }
         expect(response.status).to eq(429)
       end
 

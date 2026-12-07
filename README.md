@@ -329,7 +329,7 @@ ReadTyping では、記事を読む時間をタイピング練習の時間と融
 ### 10-1. 使用技術
 
 - フレームワーク：Ruby on Rails 8.1系
-- 言語：Ruby 3.3.11
+- 言語：Ruby 3.3.14
 - DB：PostgreSQL 16系
 - デプロイ：Render → Railway
 - フロントエンド：Hotwire（Turbo / Stimulus）、Tailwind CSS
