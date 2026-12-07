@@ -116,7 +116,7 @@ ArticleContentFetcher
 
 ## 6. 設計資料
 
-- [画面遷移図（現行実装）](docs/flow.md)
+- [画面遷移図](docs/flow.md)
 
 ### ER図
 
