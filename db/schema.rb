@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_07_15_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_07_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -57,21 +57,28 @@ ActiveRecord::Schema[8.1].define(version: 2026_07_15_000000) do
   end
 
   create_table "typing_results", force: :cascade do |t|
-    t.float "accuracy"
+    t.float "accuracy", null: false
     t.bigint "article_id"
-    t.text "article_text"
+    t.text "article_text", null: false
     t.string "article_title"
     t.integer "correct_count"
-    t.float "cpm"
+    t.float "cpm", null: false
     t.datetime "created_at", null: false
-    t.integer "elapsed_time"
-    t.integer "miss_count"
+    t.integer "elapsed_time", null: false
+    t.integer "miss_count", null: false
     t.datetime "updated_at", null: false
     t.bigint "user_id", null: false
-    t.float "wpm"
+    t.float "wpm", null: false
     t.index ["article_id"], name: "index_typing_results_on_article_id"
     t.index ["user_id", "created_at"], name: "index_typing_results_on_user_id_and_created_at"
     t.index ["user_id"], name: "index_typing_results_on_user_id"
+    t.check_constraint "accuracy >= 0::double precision AND accuracy <= 100::double precision", name: "chk_typing_results_accuracy_range"
+    t.check_constraint "char_length(article_text) >= 1 AND char_length(article_text) <= 10000", name: "chk_typing_results_article_text_length"
+    t.check_constraint "correct_count IS NULL OR correct_count >= 0 AND correct_count <= char_length(article_text)", name: "chk_typing_results_correct_count_range"
+    t.check_constraint "cpm >= 0::double precision AND cpm <= 2000::double precision", name: "chk_typing_results_cpm_range"
+    t.check_constraint "elapsed_time >= 0 AND elapsed_time <= 86400", name: "chk_typing_results_elapsed_time_range"
+    t.check_constraint "miss_count >= 0 AND miss_count <= 100000", name: "chk_typing_results_miss_count_range"
+    t.check_constraint "wpm >= 0::double precision AND wpm <= 400::double precision", name: "chk_typing_results_wpm_range"
   end
 
   create_table "user_achievements", force: :cascade do |t|
